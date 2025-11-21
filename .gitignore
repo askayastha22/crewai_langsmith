@@ -1,0 +1,19 @@
+# Env config
+.env
+.envrc
+.env.local
+
+# macOS
+.DS_Store
+
+# IntelliJ IDEA
+.idea/
+
+# Python
+*.pyc
+.venv
+__pycache__/
+
+# Logs
+.logs/
+*.log

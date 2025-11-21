@@ -1,0 +1,27 @@
+[project]
+name = "crewai_langsmith"
+version = "0.1.0"
+description = "crewai-langsmith using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[azure-ai-inference,tools]==1.5.0",
+    "langsmith>=0.4.45",
+    "openinference-instrumentation-crewai>=0.1.16",
+    "openinference-instrumentation-openai>=0.1.40",
+]
+
+[project.scripts]
+crewai_langsmith = "crewai_langsmith.main:run"
+run_crew = "crewai_langsmith.main:run"
+train = "crewai_langsmith.main:train"
+replay = "crewai_langsmith.main:replay"
+test = "crewai_langsmith.main:test"
+run_with_trigger = "crewai_langsmith.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
