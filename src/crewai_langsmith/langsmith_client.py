@@ -6,10 +6,8 @@ from opentelemetry import trace
 from opentelemetry.sdk.trace import TracerProvider
 from openinference.instrumentation.crewai import CrewAIInstrumentor
 from openinference.instrumentation.openai import OpenAIInstrumentor
-import dotenv
-
-# Load environment variables
-dotenv.load_dotenv(".env.local")
+from azure.ai.inference.tracing import AIInferenceInstrumentor
+from azure.core.settings import settings
 
 @cache
 def get_langsmith_client():
@@ -28,9 +26,13 @@ def get_langsmith_client():
         # Add OtelSpanProcessor to the tracer provider
         tracer_provider.add_span_processor(OtelSpanProcessor())
 
-        # Instrument CrewAI and OpenAI
+        # Enable Azure SDK tracing
+        settings.tracing_implementation = "opentelemetry"
+
+        # Instrument CrewAI, OpenAI, and Azure AI Inference
         CrewAIInstrumentor().instrument()
         OpenAIInstrumentor().instrument()
+        AIInferenceInstrumentor().instrument()
         print("LangSmith client is authenticated and ready!")
         print(tracer_provider)
 

@@ -3,6 +3,7 @@ import sys
 import warnings
 
 from datetime import datetime
+
 from langsmith import traceable
 
 from crewai_langsmith.crew import CrewaiLangsmith
@@ -17,7 +18,7 @@ warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 
 langsmith_client = get_langsmith_client()
 
-@traceable
+# @traceable(name="crewai_run", run_type="chain")
 def run():
     """
     Run the crew.

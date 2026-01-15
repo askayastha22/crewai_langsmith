@@ -9,6 +9,7 @@ dependencies = [
     "langsmith>=0.4.45",
     "openinference-instrumentation-crewai>=0.1.16",
     "openinference-instrumentation-openai>=0.1.40",
+    "azure-core-tracing-opentelemetry>=1.0.0b12",
 ]
 
 [project.scripts]
